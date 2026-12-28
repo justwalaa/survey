@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>استبيان بداية المشروع</title>
+<meta name="description" content="أسئلة قصيرة عن مشروعك لتجهيز خطة العمل وعرض السعر.">
+<meta property="og:title" content="استبيان بداية المشروع">
+<meta property="og:description" content="أسئلة قصيرة عن مشروعك لتجهيز خطة العمل وعرض السعر.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232340b8'/%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='%23ffd23f' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10152b);--ink:light-dark(#151b38,#eef1fc);--soft:light-dark(#555d7d,#b3bbdb);--line:light-dark(#bfc6de,#465080);--field:light-dark(#f7f8fd,#1a2140);--panel:#2340b8;--pick:light-dark(#e3e9ff,#3d3a22);--sun:#ffd23f;--mark:light-dark(#2340b8,#ffd23f);--err:light-dark(#b3261e,#ffb4a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2{font-family:Alexandria,Tahoma,sans-serif;font-weight:600;line-height:1.3;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}aside :focus-visible{outline-color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);min-height:100vh}
+aside{background:var(--panel);color:#fff;padding:clamp(24px,4vw,56px)}
+.in{position:sticky;top:clamp(24px,4vw,56px)}
+h1{font-size:clamp(30px,3.4vw,44px)}
+aside p{color:#dde4ff;margin:14px 0 28px;max-width:36ch}
+ol{list-style:none;margin:0;padding:0}
+ol button{background:none;border:0;color:#d0d9ff;display:flex;gap:12px;align-items:center;min-height:44px;padding:0;text-align:start;cursor:pointer;width:100%}
+ol button:disabled{cursor:default}
+ol button::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:2px solid #9fb0f2}
+ol .done::before{background:#fff;border-color:#fff}
+ol [aria-current]{color:#fff;font-weight:600}
+ol [aria-current]::before{background:var(--sun);border-color:var(--sun)}
+.bar{display:none}
+@media(max-width:820px){.app{display:block}aside{padding:22px 16px 18px}.in{position:static}h1{font-size:30px}aside p{margin:8px 0 14px}ol{display:none}.bar{display:block;height:8px;border-radius:4px;background:#4a63cf;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}}
+</style>
+<div class="app">
+<aside><div class="in">
+<h1>استبيان بداية المشروع</h1>
+<p>أسئلة قصيرة عن مشروعك، وبناءً على الإجابات أجهّز خطة العمل وعرض السعر. الأسئلة المعلّمة بنجمة ضرورية، والباقي يمكن تركه.</p>
+<ol id="steps"></ol>
+<div class="bar"><i id="bar"></i></div>
+</div></aside>
+<style>
+main{padding:clamp(24px,4vw,56px) max(5vw,16px) 64px;max-width:820px;width:100%}
+h2{font-size:26px}h2:focus{outline:none}
+.lead{color:var(--soft);margin:6px 0 28px}
+fieldset,.q{border:0;margin:0 0 30px;padding:0}
+legend,.q>label{font-weight:600;font-size:17px;padding:0;display:block}
+.star{color:var(--mark)}
+.hint{color:var(--soft);font-size:15px;margin:2px 0 0}
+input[type=text],input[type=tel],textarea{width:100%;background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;margin-top:10px;min-height:48px}
+textarea{min-height:104px;resize:vertical;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.opts label{position:relative;display:flex;align-items:center;min-height:44px;padding:7px 16px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts label:has(:checked){background:var(--pick);border-color:var(--mark);font-weight:500}
+.opts label:has(:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
+.sub{font-size:20px;font-family:Alexandria,Tahoma,sans-serif;font-weight:600;border-top:2px solid var(--ink);padding-top:16px;margin:36px 0 18px}
+.sub.first{margin-top:0}
+.err{color:var(--err);font-weight:500;margin:8px 0 0}
+.nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 26px;border-radius:10px;border:1.5px solid var(--line);background:none;cursor:pointer;text-decoration:none;color:inherit;font-weight:600}
+.btn.go{background:var(--sun);border-color:var(--sun);color:#151b38}
+#out{min-height:340px;line-height:1.8}
+.plain{background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;color:var(--soft);cursor:pointer;margin-top:18px}
+</style>
+<main><form id="form" novalidate></form><p id="say" role="status" class="hint"></p></main>
+</div>
+<script>
+{
+// ===== الإعدادات: رقم واتساب بالصيغة الدولية بدون + (مثال 9627XXXXXXXX). فارغ = العميل يختار المحادثة بنفسه =====
+const PHONE = "962797260084";
+
+const YN = ["نعم","لا","غير متأكد"];
+// t: text | tel | area | one | many    r: مطلوب
+const STEPS = [
+ {n:"التعارف", d:"معلومات التواصل فقط.", q:[
+  {id:"name",t:"text",l:"الاسم",r:1,a:"name"},
+  {id:"biz",t:"text",l:"اسم المشروع أو الشركة",h:"إذا لم يتحدد الاسم بعد، يمكن تركه فارغاً.",a:"organization"},
+  {id:"phone",t:"tel",l:"رقم واتساب",r:1,a:"tel"},
+  {id:"decider",t:"one",l:"من يعتمد القرارات النهائية في المشروع؟",o:["أنا","أنا مع شريك أو أكثر","شخص آخر أو إدارة"]}]},
+ {n:"الفكرة والهدف", d:"الصورة العامة قبل التفاصيل.", q:[
+  {id:"type",t:"many",l:"ما الخدمة المطلوبة؟",h:"يمكن اختيار أكثر من خدمة. الأسئلة التالية تتغير حسب الاختيار.",r:1,o:["موقع تعريفي","متجر إلكتروني","نظام حجوزات ومواعيد","منصة تعليمية أو محتوى","تطبيق موبايل","نظام إدارة داخلي","تطوير موقع أو نظام موجود","تصميم واجهات أو هوية","غير متأكد، أحتاج اقتراحاً"]},
+  {id:"about",t:"area",l:"ما طبيعة عملك، وماذا يقدّم؟",h:"كأن الشرح لشخص يسمع عنه لأول مرة.",r:1},
+  {id:"why",t:"area",l:"ما المشكلة التي سيحلّها هذا المشروع؟ ولماذا الآن؟",h:"مثال: الطلبات تضيع بين رسائل واتساب، أو الزبائن يسألون عن الأسعار كل يوم.",r:1},
+  {id:"goal",t:"many",l:"ما أهم هدف من المشروع؟",h:"الأفضل اختيار هدف أو هدفين.",o:["زيادة المبيعات","الوصول إلى عملاء جدد","بناء ثقة وصورة احترافية","توفير الوقت وتنظيم العمل","خدمة العملاء الحاليين","إطلاق فكرة جديدة"]},
+  {id:"success",t:"area",l:"بعد ستة أشهر من الإطلاق، كيف نعرف أن المشروع نجح؟",h:"مثال: 50 طلباً في الشهر، أو توفير ساعتين من العمل يومياً."}]},
+ {n:"المستخدمون", d:"من سيستخدمه، وماذا يريد منه.", q:[
+  {id:"who",t:"area",l:"من هم العملاء أو المستخدمون المستهدفون؟",h:"العمر، المنطقة، الاهتمامات، أفراد أم شركات.",r:1},
+  {id:"action",t:"text",l:"ما أهم خطوة نريد من الزائر أن يقوم بها؟",h:"مثال: يشتري، يحجز، يتصل، يطلب عرض سعر."},
+  {id:"now",t:"area",l:"كيف يتم هذا العمل حالياً؟",h:"مثال: عبر إنستغرام وواتساب، دفتر، ملف Excel، نظام قديم."},
+  {id:"lang",t:"one",l:"لغة المشروع",o:["العربية فقط","الإنجليزية فقط","العربية والإنجليزية","لغات أخرى أيضاً"]},
+  {id:"size",t:"one",l:"كم مستخدماً متوقعاً في الشهر خلال السنة الأولى؟",o:["أقل من 500","500 إلى 5,000","أكثر من 5,000","لا أعرف"]}]},
+ {n:"تفاصيل الخدمة", d:"أسئلة خاصة بالخدمة المختارة.", by:{
+  "موقع تعريفي":[
+   {id:"w_pages",t:"many",l:"ما الصفحات المطلوبة؟",o:["الرئيسية","من نحن","الخدمات","المنتجات أو الكتالوج","معرض الأعمال","آراء العملاء","الأسئلة الشائعة","المدونة أو الأخبار","الفروع والمواقع","اتصل بنا"]},
+   {id:"w_items",t:"text",l:"كم عدد الخدمات أو المنتجات التي ستُعرض تقريباً؟"}],
+  "متجر إلكتروني":[
+   {id:"s_what",t:"text",l:"ما نوع المنتجات؟"},
+   {id:"s_count",t:"one",l:"كم عدد المنتجات عند الإطلاق؟",o:["أقل من 30","30 إلى 200","200 إلى 1,000","أكثر من 1,000"]},
+   {id:"s_var",t:"one",l:"هل للمنتج الواحد خيارات مثل المقاس أو اللون؟",o:YN},
+   {id:"s_data",t:"one",l:"هل بيانات المنتجات جاهزة (أسماء، أسعار، صور)؟",o:["جاهزة بالكامل","جزء منها جاهز","غير جاهزة"]},
+   {id:"s_pay",t:"many",l:"طرق الدفع المطلوبة",o:["الدفع عند الاستلام","بطاقة بنكية","CliQ أو محفظة إلكترونية","تحويل بنكي","غير محدد بعد"]},
+   {id:"s_ship",t:"text",l:"إلى أين يتم التوصيل، ومن يقوم به؟",h:"مثال: داخل الأردن عن طريق شركة توصيل، والسعر حسب المحافظة."},
+   {id:"s_extra",t:"many",l:"ما المطلوب أيضاً في المتجر؟",o:["كوبونات وخصومات","متابعة المخزون","تقييم المنتجات","قائمة المفضلة","الشراء بدون حساب","فواتير","ربط مع نظام محاسبة أو كاشير"]}],
+  "نظام حجوزات ومواعيد":[
+   {id:"b_what",t:"text",l:"ما الذي يتم حجزه؟",h:"مثال: موعد مع طبيب، قاعة، طاولة، جلسة."},
+   {id:"b_res",t:"text",l:"كم عدد الموظفين أو الأماكن أو الفروع المتاحة للحجز؟"},
+   {id:"b_conf",t:"one",l:"كيف يتأكد الحجز؟",o:["تلقائياً","بعد موافقة الإدارة","بعد دفع عربون أو المبلغ كاملاً"]},
+   {id:"b_rules",t:"area",l:"ما قواعد الحجز؟",h:"أوقات العمل، مدة الموعد، وسياسة الإلغاء والتعديل."}],
+  "منصة تعليمية أو محتوى":[
+   {id:"e_types",t:"many",l:"ما أنواع المحتوى؟",o:["فيديوهات مسجلة","بث مباشر","ملفات PDF","اختبارات وتصحيح","بنك أسئلة","مقالات","شهادات إتمام"]},
+   {id:"e_size",t:"text",l:"ما حجم المحتوى المتوقع عند الإطلاق؟",h:"مثال: 3 دورات، حوالي 60 فيديو."},
+   {id:"e_sell",t:"one",l:"كيف يصل المستخدم إلى المحتوى؟",o:["مجاني بالكامل","جزء مجاني والباقي مدفوع","دفع لكل دورة","اشتراك شهري أو سنوي","بطاقات أو أكواد تفعيل"]},
+   {id:"e_protect",t:"one",l:"هل حماية الفيديوهات من التحميل والمشاركة مهمة؟",o:["مهمة جداً","يفضّل","غير مهمة"]},
+   {id:"e_track",t:"many",l:"ما المطلوب لمتابعة الطلاب؟",o:["نسبة التقدم في الدروس","نتائج الاختبارات","إكمال الفيديو من نفس النقطة","تعليقات على الدروس","تقارير للمعلم"]}],
+  "تطبيق موبايل":[
+   {id:"m_os",t:"one",l:"على أي أجهزة؟",o:["iPhone وAndroid","Android فقط","iPhone فقط","غير متأكد"]},
+   {id:"m_need",t:"many",l:"ما الذي يحتاجه التطبيق من الهاتف؟",o:["إشعارات","الموقع والخرائط","الكاميرا أو مسح QR","العمل بدون إنترنت","لا أعرف"]},
+   {id:"m_acc",t:"one",l:"هل توجد حسابات مطوّر على App Store وGoogle Play؟",o:YN},
+   {id:"m_web",t:"one",l:"هل يحتاج التطبيق إلى موقع أو لوحة إدارة على الويب معه؟",o:YN}],
+  "نظام إدارة داخلي":[
+   {id:"i_roles",t:"area",l:"من سيستخدم النظام، وما صلاحيات كل شخص؟",h:"مثال: المدير يرى كل شيء، والموظف يضيف الطلبات فقط."},
+   {id:"i_flow",t:"area",l:"ما خطوات العمل من البداية إلى النهاية؟",h:"مثال: يصل الطلب، يوافق المدير، يُجهَّز، يُسلَّم."},
+   {id:"i_rep",t:"text",l:"ما أهم التقارير أو الأرقام المطلوبة؟"},
+   {id:"i_old",t:"one",l:"هل توجد بيانات قديمة يجب نقلها إلى النظام؟",o:["نعم، في Excel","نعم، في نظام آخر","نعم، على ورق","لا"]}],
+  "تطوير موقع أو نظام موجود":[
+   {id:"x_url",t:"text",l:"رابط الموقع أو النظام الحالي"},
+   {id:"x_bad",t:"area",l:"ما الذي لا يعمل جيداً فيه؟ وما الذي يجب أن يبقى كما هو؟"},
+   {id:"x_want",t:"area",l:"ما التعديلات أو الإضافات المطلوبة؟",h:"كل طلب في سطر، والأهم أولاً."},
+   {id:"x_tech",t:"text",l:"بماذا تم بناؤه؟",h:"مثال: WordPress، Shopify، برمجة خاصة، أو لا أعرف."},
+   {id:"x_acc",t:"one",l:"هل صلاحيات الدخول إلى الاستضافة والكود متوفرة؟",h:"المطلوب نعم أو لا فقط، بدون كتابة كلمات مرور هنا.",o:YN}],
+  "تصميم واجهات أو هوية":[
+   {id:"d_what",t:"many",l:"ما المطلوب تصميمه؟",o:["شعار","ألوان وخطوط الهوية","واجهات موقع","واجهات تطبيق","منشورات سوشال ميديا","مطبوعات"]},
+   {id:"d_size",t:"text",l:"كم عدد الشاشات أو التصاميم تقريباً؟"},
+   {id:"d_dev",t:"one",l:"هل البرمجة مطلوبة بعد التصميم؟",o:YN}]}},
+ {n:"المزايا والأولويات", d:"ما نحتاجه في الإطلاق، وما يمكن تأجيله.", q:[
+  {id:"feat",t:"many",l:"ما المزايا المطلوبة في المشروع؟",o:["حسابات وتسجيل دخول","دفع إلكتروني","لوحة تحكم لإدارة المحتوى","زر واتساب","نموذج تواصل أو طلب سعر","إشعارات بريد أو رسائل","بحث وفلترة","خرائط ومواقع","تقارير وإحصائيات","ربط مع نظام آخر","الظهور في نتائج Google"]},
+  {id:"integ",t:"text",l:"إذا كان الربط مع نظام آخر مطلوباً، ما هو هذا النظام؟"},
+  {id:"must",t:"area",l:"لو انطلق المشروع بثلاثة أشياء فقط، ما هي؟",h:"هذه الإجابة هي أساس المرحلة الأولى.",r:1},
+  {id:"later",t:"area",l:"ما الذي يمكن تأجيله إلى مرحلة لاحقة؟"},
+  {id:"not",t:"area",l:"هل يوجد شيء غير مرغوب به في المشروع؟"}]},
+ {n:"التصميم والمحتوى", d:"الذوق العام، وما هو جاهز حالياً.", q:[
+  {id:"have",t:"many",l:"ما الجاهز حالياً؟",o:["شعار","ألوان وخطوط الهوية","صور احترافية","نصوص المحتوى","دومين (اسم الموقع)","استضافة","لا شيء بعد"]},
+  {id:"content",t:"one",l:"من سيجهّز النصوص والصور؟",o:["سأجهزها بنفسي","أحتاج مساعدة في جزء منها","أحتاج من يجهزها بالكامل"]},
+  {id:"links",t:"area",l:"روابط الموقع الحالي أو صفحات التواصل الاجتماعي",ltr:1},
+  {id:"like",t:"area",l:"مواقع أو تطبيقات أعجبتك، وما الذي أعجبك فيها؟",h:"رابطان أو ثلاثة تكفي، حتى لو من مجال مختلف."},
+  {id:"dislike",t:"text",l:"ألوان أو أساليب غير مرغوب بها"}]},
+ {n:"الوقت والتسليم", d:"موعد الإطلاق، وما بعده.", q:[
+  {id:"when",t:"one",l:"متى يجب أن يكون المشروع جاهزاً؟",r:1,o:["خلال شهر","خلال شهر إلى شهرين","خلال 3 إلى 6 أشهر","الموعد مرن"]},
+  {id:"date",t:"text",l:"هل يوجد تاريخ محدد أو مناسبة مرتبطة بالإطلاق؟",h:"مثال: افتتاح، موسم، بداية فصل دراسي."},
+  {id:"after",t:"many",l:"ما المطلوب بعد التسليم؟",o:["تدريب على الاستخدام","صيانة ودعم شهري","إضافة وتحديث المحتوى","لا شيء حالياً"]},
+  {id:"more",t:"area",l:"أي شيء آخر من المهم معرفته؟"}]},
+ {n:"المراجعة والإرسال", end:1}
+];
+
+const $ = i => document.getElementById(i), KEY = "client-survey-v1";
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#"+c.charCodeAt(0)+";");
+let S = {}, at = 0;
+const types = () => S.type || [];
+const groups = s => Object.entries(s.by).filter(([k]) => types().includes(k));
+const live = () => STEPS.filter(s => !s.by || groups(s).length);
+const qs = s => s.by ? groups(s).flatMap(g => g[1]) : s.q || [];
+const val = q => { const v = S[q.id]; return Array.isArray(v) ? v.join("، ") : (v || "").trim(); };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({S, at})); } catch {} };
+
+function field(q){
+  const star = q.r ? ' <span class="star" aria-hidden="true">*</span>' : "";
+  const hint = q.h ? `<p class="hint" id="h-${q.id}">${q.h}</p>` : "";
+  const err = `<p class="err" id="e-${q.id}" hidden></p>`;
+  if (q.o) {
+    const multi = q.t === "many", cur = [].concat(S[q.id] || []);
+    return `<fieldset data-q="${q.id}"><legend>${q.l}${star}</legend>${hint}<div class="opts">${q.o.map((o,i) =>
+      `<label><input type="${multi?"checkbox":"radio"}" name="${q.id}" id="f-${q.id}-${i}" value="${esc(o)}"${cur.includes(o)?" checked":""}>${o}</label>`).join("")}</div>${err}</fieldset>`;
+  }
+  const at = `id="f-${q.id}" name="${q.id}" aria-describedby="${q.h?"h-"+q.id+" ":""}e-${q.id}" dir="${q.t==="tel"||q.ltr?"ltr":"auto"}"${q.r?' aria-required="true"':""}${q.a?` autocomplete="${q.a}"`:""}`;
+  const v = esc(S[q.id] || "");
+  return `<div class="q" data-q="${q.id}"><label for="f-${q.id}">${q.l}${star}</label>${hint}${q.t==="area"?`<textarea ${at}>${v}</textarea>`:`<input type="${q.t}" ${at} value="${v}">`}${err}</div>`;
+}
+
+function message(){
+  const out = ["*استبيان مشروع جديد*"], miss = [];
+  for (const s of live()) {
+    if (s.end) continue;
+    const rows = [];
+    for (const q of qs(s)) val(q) ? rows.push(`- ${q.l}\n${val(q)}`) : miss.push(`- ${q.l}`);
+    if (rows.length) out.push(`*${s.n}*\n` + rows.join("\n"));
+  }
+  if (miss.length) out.push("*أسئلة بدون إجابة*\n" + miss.join("\n"));
+  return out.join("\n\n");
+}
+
+function draw(focus){
+  const L = live(); at = Math.min(at, L.length - 1);
+  const s = L[at];
+  $("steps").innerHTML = L.map((x,i) => `<li><button type="button" data-go="${i}"${i>at?" disabled":""}${i===at?' aria-current="step"':i<at?' class="done"':""}>${x.n}</button></li>`).join("");
+  $("bar").style.width = Math.round((at+1)/L.length*100) + "%";
+  $("say").textContent = "";
+  let h = `<h2 id="head" tabindex="-1">${s.n}</h2>`;
+  if (s.end) {
+    const m = message(), enc = encodeURIComponent(m);
+    const body = enc.length < 6000 ? enc : encodeURIComponent("مرحباً، هذه إجاباتي على استبيان المشروع:\n");
+    h += `<p class="lead">شكراً لوقتك. هذه إجاباتك مرتبة، وبقي إرسالها. للتعديل، يمكن الرجوع إلى أي خطوة سابقة.</p>
+    <div class="nav"><a class="btn go" id="wa" target="_blank" rel="noopener" href="https://wa.me/${PHONE}?text=${body}">إرسال عبر واتساب</a><button type="button" class="btn" id="copy">نسخ الإجابات</button></div>
+    <p class="hint">زر واتساب ينسخ الإجابات أيضاً. إذا لم تظهر كاملة في الرسالة، يكفي لصقها في المحادثة.</p>
+    <div class="q"><label for="out" style="margin-top:22px">نص الإجابات</label><textarea id="out" readonly>${esc(m)}</textarea></div>
+    <button type="button" class="btn" id="back">السابق</button><br><button type="button" class="plain" id="wipe">مسح الإجابات والبدء من جديد</button>`;
+  } else {
+    h += `<p class="lead">${s.d}</p>` + (s.by
+      ? groups(s).map(([k,a],i) => `<h3 class="sub${i?"":" first"}">${k}</h3>` + a.map(field).join("")).join("")
+      : s.q.map(field).join(""));
+    h += `<div class="nav"><button class="btn go" id="next">${at===L.length-2?"مراجعة الإجابات":"التالي"}</button>${at?'<button type="button" class="btn" id="back">السابق</button>':""}</div>`;
+  }
+  $("form").innerHTML = h;
+  if (focus) { scrollTo(0,0); $("head").focus({preventScroll:true}); }
+}
+
+function check(){
+  let first;
+  for (const q of qs(live()[at])) {
+    const v = val(q), digits = v.replace(/[^\d٠-٩]/g,"").length;
+    const bad = q.r && !v ? (q.o ? "يرجى اختيار إجابة." : "هذا السؤال ضروري.") : q.t==="tel" && (digits<8||digits>15) ? "يرجى التأكد من الرقم." : "";
+    const e = $("e-"+q.id); e.textContent = bad; e.hidden = !bad;
+    if (bad && !first) first = q;
+  }
+  if (first) $(first.o ? `f-${first.id}-0` : "f-"+first.id).focus();
+  return !first;
+}
+async function copy(){
+  try { await navigator.clipboard.writeText(message()); $("say").textContent = "تم نسخ الإجابات."; }
+  catch { $("out").focus(); $("out").select(); $("say").textContent = "النص محدد الآن، ويمكن نسخه يدوياً."; }
+}
+const go = i => { at = i; save(); draw(true); };
+
+$("form").addEventListener("input", e => {
+  const n = e.target.name; if (!n) return;
+  if (e.target.type === "checkbox") S[n] = [...$("form").querySelectorAll(`[name="${n}"]:checked`)].map(x => x.value);
+  else S[n] = e.target.value;
+  if ($("e-"+n)) $("e-"+n).hidden = true;
+  save();
+});
+$("form").addEventListener("submit", e => { e.preventDefault(); if (!live()[at].end && check()) go(at+1); });
+$("form").addEventListener("click", e => {
+  const id = e.target.id;
+  if (id === "back") go(at-1);
+  if (id === "copy" || id === "wa") copy();
+  if (id === "wipe") {
+    if (e.target.dataset.sure) { S = {}; go(0); }
+    else { e.target.dataset.sure = 1; e.target.textContent = "تأكيد: مسح كل الإجابات"; }
+  }
+});
+$("steps").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b && +b.dataset.go !== at) go(+b.dataset.go); });
+
+function start(d){
+  if (!d || !d.S) { try { d = JSON.parse(localStorage.getItem(KEY)); } catch {} }
+  if (d && d.S) { S = d.S; at = d.at || 0; }
+  draw();
+}
+start();
+}
+</script>
+</body>
+</html>
