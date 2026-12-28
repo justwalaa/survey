@@ -64,6 +64,7 @@ textarea{min-height:104px;resize:vertical;display:block}
 .err{color:var(--err);font-weight:500;margin:8px 0 0}
 .nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 26px;border-radius:10px;border:1.5px solid var(--line);background:none;cursor:pointer;text-decoration:none;color:inherit;font-weight:600}
+.btn:disabled{opacity:.6;cursor:default}
 .btn.go{background:var(--sun);border-color:var(--sun);color:#151b38}
 #out{min-height:340px;line-height:1.8}
 .plain{background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;color:var(--soft);cursor:pointer;margin-top:18px}
@@ -74,6 +75,9 @@ textarea{min-height:104px;resize:vertical;display:block}
 {
 // ===== الإعدادات: رقم واتساب بالصيغة الدولية بدون + (مثال 9627XXXXXXXX). فارغ = العميل يختار المحادثة بنفسه =====
 const PHONE = "962797260084";
+
+// مفتاح Web3Forms: الإجابات تصل على الإيميل المرتبط به. المفتاح ليس سرياً
+const KEY_MAIL = "3eef28e2-a4d2-431e-92d2-4ea9c1f02f1a";
 
 const YN = ["نعم","لا","غير متأكد"];
 // t: text | tel | area | one | many    r: مطلوب
@@ -202,13 +206,11 @@ function draw(focus){
   $("say").textContent = "";
   let h = `<h2 id="head" tabindex="-1">${s.n}</h2>`;
   if (s.end) {
-    const m = message(), enc = encodeURIComponent(m);
-    const body = enc.length < 6000 ? enc : encodeURIComponent("مرحباً، هذه إجاباتي على استبيان المشروع:\n");
-    h += `<p class="lead">شكراً لوقتك. هذه إجاباتك مرتبة، وبقي إرسالها. للتعديل، يمكن الرجوع إلى أي خطوة سابقة.</p>
-    <div class="nav"><a class="btn go" id="wa" target="_blank" rel="noopener" href="https://wa.me/${PHONE}?text=${body}">إرسال عبر واتساب</a><button type="button" class="btn" id="copy">نسخ الإجابات</button></div>
-    <p class="hint">زر واتساب ينسخ الإجابات أيضاً. إذا لم تظهر كاملة في الرسالة، يكفي لصقها في المحادثة.</p>
-    <div class="q"><label for="out" style="margin-top:22px">نص الإجابات</label><textarea id="out" readonly>${esc(m)}</textarea></div>
-    <button type="button" class="btn" id="back">السابق</button><br><button type="button" class="plain" id="wipe">مسح الإجابات والبدء من جديد</button>`;
+    h += `<p class="lead">هذه إجاباتك كاملة. للتعديل، يمكن الرجوع إلى أي خطوة سابقة.</p>
+    <div class="q"><label for="out">الإجابات</label><textarea id="out" readonly>${esc(message().replace(/\*/g,""))}</textarea></div>
+    <div class="nav"><button type="button" class="btn go" id="send">إرسال الإجابات</button><button type="button" class="btn" id="back">السابق</button></div>
+    <div id="fail" role="alert"></div>
+    <button type="button" class="plain" id="wipe">مسح الإجابات والبدء من جديد</button>`;
   } else {
     h += `<p class="lead">${s.d}</p>` + (s.by
       ? groups(s).map(([k,a],i) => `<h3 class="sub${i?"":" first"}">${k}</h3>` + a.map(field).join("")).join("")
@@ -234,6 +236,35 @@ async function copy(){
   try { await navigator.clipboard.writeText(message()); $("say").textContent = "تم نسخ الإجابات."; }
   catch { $("out").focus(); $("out").select(); $("say").textContent = "النص محدد الآن، ويمكن نسخه يدوياً."; }
 }
+let busy = false;
+async function send(){
+  if (busy) return;
+  busy = true;
+  const b = $("send"), back = $("back"), wipe = $("wipe");
+  b.textContent = "جارٍ الإرسال..."; b.disabled = back.disabled = wipe.disabled = true; $("fail").innerHTML = "";
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+  let ok = false;
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST", signal: stop.signal,
+      headers: {"Content-Type": "application/json", Accept: "application/json"},
+      body: JSON.stringify({access_key: KEY_MAIL, subject: "استبيان مشروع جديد: " + (S.biz || S.name || "").trim(),
+        from_name: "استبيان المشاريع", name: S.name, message: message().replace(/\*/g, "")})
+    });
+    ok = res.ok && (await res.json()).success === true;
+  } catch {}
+  clearTimeout(timer); busy = false;
+  if (ok) {
+    S = {}; at = 0; try { localStorage.removeItem(KEY); } catch {}
+    $("steps").innerHTML = ""; $("bar").style.width = "100%";
+    $("form").innerHTML = `<h2 id="head" tabindex="-1">وصلت إجاباتك، شكراً لوقتك</h2><p class="lead">سأراجعها وأتواصل معك على واتساب بخصوص الخطوة التالية.</p>`;
+    scrollTo(0,0); $("head").focus({preventScroll:true});
+  } else {
+    b.textContent = "إعادة المحاولة"; b.disabled = back.disabled = wipe.disabled = false;
+    $("fail").innerHTML = `<p class="err">لم يتم الإرسال. إجاباتك محفوظة، ويمكن المحاولة مرة أخرى أو نسخها وإرسالها عبر واتساب.</p>
+      <div class="nav"><button type="button" class="btn" id="copy">نسخ الإجابات</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${PHONE}">فتح واتساب</a></div>`;
+  }
+}
 const go = i => { at = i; save(); draw(true); };
 
 $("form").addEventListener("input", e => {
@@ -247,7 +278,8 @@ $("form").addEventListener("submit", e => { e.preventDefault(); if (!live()[at].
 $("form").addEventListener("click", e => {
   const id = e.target.id;
   if (id === "back") go(at-1);
-  if (id === "copy" || id === "wa") copy();
+  if (id === "copy") copy();
+  if (id === "send") send();
   if (id === "wipe") {
     if (e.target.dataset.sure) { S = {}; go(0); }
     else { e.target.dataset.sure = 1; e.target.textContent = "تأكيد: مسح كل الإجابات"; }
